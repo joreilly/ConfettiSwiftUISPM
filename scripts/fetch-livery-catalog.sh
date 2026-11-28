@@ -60,12 +60,25 @@ for tpl in manifest.get("templates", []):
     seen_blobs.add(sha)
     fetch(f"{blob_base}{sha}.rc", os.path.join(out_dir, "blobs", f"{sha}.rc"), sha)
 
+seen_assets = set()
 for asset in manifest.get("assets", []):
     sha = asset["sha256"]
     mime = asset.get("mime", "")
     ext = mime.split("/")[-1].split("+")[0] if "/" in mime else "bin"
     name = f"{sha}.{ext}"
+    seen_assets.add(name)
     fetch(f"{asset_base}{name}", os.path.join(out_dir, "assets", name), sha)
 
-print(f"Bundled {len(seen_blobs)} template blobs and {len(manifest.get('assets', []))} assets into {out_dir}")
+# Prune stale blobs and assets no longer referenced by the current manifest.
+blobs_dir = os.path.join(out_dir, "blobs")
+for fname in os.listdir(blobs_dir):
+    if fname.endswith(".rc") and fname[:-3] not in seen_blobs:
+        os.remove(os.path.join(blobs_dir, fname))
+
+assets_dir = os.path.join(out_dir, "assets")
+for fname in os.listdir(assets_dir):
+    if fname not in seen_assets:
+        os.remove(os.path.join(assets_dir, fname))
+
+print(f"Bundled {len(seen_blobs)} template blobs and {len(seen_assets)} assets into {out_dir}")
 PY

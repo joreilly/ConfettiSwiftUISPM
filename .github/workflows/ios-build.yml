@@ -31,8 +31,6 @@ jobs:
           password ${GH_TOKEN}
           EOF
           chmod 600 ~/.netrc
-      - name: Fetch bundled Livery catalog (offline fallback)
-        run: scripts/fetch-livery-catalog.sh confetti
       - name: Build ConfettiSwiftUI for iOS Simulator
         run: |
           set -euo pipefail
