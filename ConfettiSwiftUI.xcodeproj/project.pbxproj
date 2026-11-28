@@ -422,7 +422,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/yschimke/livery.git";
 			requirement = {
-				branch = "agent/swift-client-and-capture";
+				branch = "main";
 				kind = branch;
 			};
 		};
