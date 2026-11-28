@@ -4,20 +4,20 @@ import LiveryRcNativePlayer
 import LiveryUI
 import SwiftUI
 
-/// Reuses the existing Confetti Livery catalogs published from `yschimke/Confetti`'s
+/// Reuses the existing Confetti Livery catalogs published from `joreilly/Confetti`'s
 /// `livery-templates` branch (`confetti/session@1`, `confetti/section@1`, etc.) and renders them
 /// through `LiveryRcNativePlayer`, falling back cleanly to the native SwiftUI views while offline
 /// or before the first refresh finishes.
 @MainActor
 final class ConfettiLiveryController: ObservableObject {
-    static let templatesBaseURL = "https://raw.githubusercontent.com/yschimke/Confetti/livery-templates/catalogs"
+    static let templatesBaseURL = "https://raw.githubusercontent.com/joreilly/Confetti/livery-templates/catalogs"
 
     let host: LiveryHost
     @Published private(set) var catalogRevision: Int = 0
 
     init(series: String = "confetti") {
         let baseURL = "\(Self.templatesBaseURL)/\(series)/"
-        // Matches yschimke/Confetti's debug configuration (unsigned catalog over HTTPS from one
+        // Matches joreilly/Confetti's debug configuration (unsigned catalog over HTTPS from one
         // repo). Release builds should switch to `.signed([TrustedKey(...)])`.
         self.host = LiveryHost(
             source: StaticSource(baseURL, id: "confetti-\(series)"),
