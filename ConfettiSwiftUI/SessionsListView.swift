@@ -61,18 +61,17 @@ private struct SessionsContentView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal, 16)
 
-            List {
-                ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) {key in
-                    
-                    Section(header: LiverySectionHeaderView(livery: livery, title: key) {
-                        HStack {
-                            Image(systemName: "clock")
-                            Text(key).font(.headline).bold()
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) { key in
+                        LiverySectionHeaderView(livery: livery, title: key) {
+                            HStack {
+                                Image(systemName: "clock")
+                                Text(key).font(.headline).bold()
+                            }
                         }
-                    }
-                    .textCase(nil)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 2, trailing: 16))) {
-                                                    
+                        .padding(.top, 6)
+
                         let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
                         ForEach(sessions, id: \.self) { session in
                             LiverySessionCardView(
@@ -84,15 +83,12 @@ private struct SessionsContentView: View {
                                 SessionView(session: session)
                                     .onTapGesture { component.onSessionClicked(id: session.id) }
                             }
-                            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
                         }
                     }
-                    
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
             }
-            .listStyle(.plain)
         }
         .task {
             await livery.refresh()

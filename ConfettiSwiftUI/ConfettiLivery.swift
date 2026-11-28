@@ -98,6 +98,9 @@ struct LiverySessionCardView<Fallback: View>: View {
         if let room = session.room?.name, !room.isEmpty {
             payload["room"] = .string(String(room.prefix(30)))
         }
+        if let tag = session.tags.first, !tag.isEmpty {
+            payload["tag"] = .string(String(tag.prefix(24)))
+        }
         return payload
     }
 
