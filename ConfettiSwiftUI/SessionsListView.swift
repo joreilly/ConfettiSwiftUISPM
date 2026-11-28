@@ -62,26 +62,27 @@ private struct SessionsContentView: View {
             .padding(.horizontal, 16)
 
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 8) {
+                LazyVStack(alignment: .leading, spacing: 12) {
                     ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) { key in
-                        LiverySectionHeaderView(livery: livery, title: key) {
-                            HStack {
-                                Image(systemName: "clock")
-                                Text(key).font(.headline).bold()
+                        VStack(alignment: .leading, spacing: 8) {
+                            LiverySectionHeaderView(livery: livery, title: key) {
+                                HStack {
+                                    Image(systemName: "clock")
+                                    Text(key).font(.headline).bold()
+                                }
                             }
-                        }
-                        .padding(.top, 6)
 
-                        let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
-                        ForEach(sessions, id: \.self) { session in
-                            LiverySessionCardView(
-                                livery: livery,
-                                session: session,
-                                startTimeLabel: key,
-                                onOpen: { component.onSessionClicked(id: session.id) }
-                            ) {
-                                SessionView(session: session)
-                                    .onTapGesture { component.onSessionClicked(id: session.id) }
+                            let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
+                            ForEach(sessions, id: \.self) { session in
+                                LiverySessionCardView(
+                                    livery: livery,
+                                    session: session,
+                                    startTimeLabel: key,
+                                    onOpen: { component.onSessionClicked(id: session.id) }
+                                ) {
+                                    SessionView(session: session)
+                                        .onTapGesture { component.onSessionClicked(id: session.id) }
+                                }
                             }
                         }
                     }
