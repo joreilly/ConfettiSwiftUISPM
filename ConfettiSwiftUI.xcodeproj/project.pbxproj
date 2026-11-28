@@ -15,6 +15,11 @@
 		DB8141EE2A3CBC500076B724 /* ConfettiSwiftUIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8141ED2A3CBC500076B724 /* ConfettiSwiftUIApp.swift */; };
 		DB8141F22A3CBC510076B724 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB8141F12A3CBC510076B724 /* Assets.xcassets */; };
 		DB8141F62A3CBC510076B724 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB8141F52A3CBC510076B724 /* Preview Assets.xcassets */; };
+		AA1000022B00000100000002 /* ConfettiLivery.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000012B00000100000001 /* ConfettiLivery.swift */; };
+		AA1000072B00000100000007 /* Livery in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000042B00000100000004 /* Livery */; };
+		AA1000082B00000100000008 /* LiveryUI in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000052B00000100000005 /* LiveryUI */; };
+		AA1000092B00000100000009 /* LiveryRcNativePlayer in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000062B00000100000006 /* LiveryRcNativePlayer */; };
+		AA1000112B00000100000011 /* livery in Resources */ = {isa = PBXBuildFile; fileRef = AA1000102B00000100000010 /* livery */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +32,8 @@
 		DB8141F12A3CBC510076B724 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DB8141F32A3CBC510076B724 /* ConfettiSwiftUI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ConfettiSwiftUI.entitlements; sourceTree = "<group>"; };
 		DB8141F52A3CBC510076B724 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		AA1000012B00000100000001 /* ConfettiLivery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiLivery.swift; sourceTree = "<group>"; };
+		AA1000102B00000100000010 /* livery */ = {isa = PBXFileReference; lastKnownFileType = folder; path = livery; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +44,9 @@
 				DB1D79422A3CBD5400B81CB6 /* ConfettiKit in Frameworks */,
 				DB1D79452A3CBE4500B81CB6 /* FirebaseAuth in Frameworks */,
 				DB1D79492A3CBE9E00B81CB6 /* libsqlite3.0.tbd in Frameworks */,
+				AA1000072B00000100000007 /* Livery in Frameworks */,
+				AA1000082B00000100000008 /* LiveryUI in Frameworks */,
+				AA1000092B00000100000009 /* LiveryRcNativePlayer in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +88,8 @@
 				DB8141F42A3CBC510076B724 /* Preview Content */,
 				DB1D794A2A3CBF2900B81CB6 /* DecomposeUtils.swift */,
 				DB1D794C2A3CBFAE00B81CB6 /* SessionsListView.swift */,
+				AA1000012B00000100000001 /* ConfettiLivery.swift */,
+				AA1000102B00000100000010 /* livery */,
 			);
 			path = ConfettiSwiftUI;
 			sourceTree = "<group>";
@@ -109,6 +121,9 @@
 			packageProductDependencies = (
 				DB1D79412A3CBD5400B81CB6 /* ConfettiKit */,
 				DB1D79442A3CBE4500B81CB6 /* FirebaseAuth */,
+				AA1000042B00000100000004 /* Livery */,
+				AA1000052B00000100000005 /* LiveryUI */,
+				AA1000062B00000100000006 /* LiveryRcNativePlayer */,
 			);
 			productName = ConfettiSwiftUI;
 			productReference = DB8141EA2A3CBC500076B724 /* ConfettiSwiftUI.app */;
@@ -141,6 +156,7 @@
 			packageReferences = (
 				DB1D79402A3CBD5400B81CB6 /* XCRemoteSwiftPackageReference "Confetti" */,
 				DB1D79432A3CBE4500B81CB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				AA1000032B00000100000003 /* XCRemoteSwiftPackageReference "livery" */,
 			);
 			productRefGroup = DB8141EB2A3CBC500076B724 /* Products */;
 			projectDirPath = "";
@@ -158,6 +174,7 @@
 			files = (
 				DB8141F62A3CBC510076B724 /* Preview Assets.xcassets in Resources */,
 				DB8141F22A3CBC510076B724 /* Assets.xcassets in Resources */,
+				AA1000112B00000100000011 /* livery in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -171,6 +188,7 @@
 				DB1D794B2A3CBF2900B81CB6 /* DecomposeUtils.swift in Sources */,
 				DB8141EE2A3CBC500076B724 /* ConfettiSwiftUIApp.swift in Sources */,
 				DB1D794D2A3CBFAE00B81CB6 /* SessionsListView.swift in Sources */,
+				AA1000022B00000100000002 /* ConfettiLivery.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -404,6 +422,14 @@
 				minimumVersion = 9.0.0;
 			};
 		};
+		AA1000032B00000100000003 /* XCRemoteSwiftPackageReference "livery" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yschimke/livery.git";
+			requirement = {
+				branch = "main";
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -416,6 +442,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DB1D79432A3CBE4500B81CB6 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
+		};
+		AA1000042B00000100000004 /* Livery */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000032B00000100000003 /* XCRemoteSwiftPackageReference "livery" */;
+			productName = Livery;
+		};
+		AA1000052B00000100000005 /* LiveryUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000032B00000100000003 /* XCRemoteSwiftPackageReference "livery" */;
+			productName = LiveryUI;
+		};
+		AA1000062B00000100000006 /* LiveryRcNativePlayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000032B00000100000003 /* XCRemoteSwiftPackageReference "livery" */;
+			productName = LiveryRcNativePlayer;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

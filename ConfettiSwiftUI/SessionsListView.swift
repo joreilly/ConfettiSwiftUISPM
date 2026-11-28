@@ -33,10 +33,11 @@ struct SessionsListView: View {
 private struct SessionsContentView: View {
     let component: SessionsComponent
     let sessionUiState: SessionsUiStateSuccess
+    @StateObject private var livery = ConfettiLiveryController()
     @State private var selectedDateIndex: Int = 0
 
     var body: some View {
-        VStack {
+        VStack(spacing: 8) {
             let formattedConfDates = sessionUiState.formattedConfDates
             Picker(selection: $selectedDateIndex, label: Text("Date")) {
                 ForEach(0..<formattedConfDates.count, id: \.self) { i in
@@ -44,24 +45,54 @@ private struct SessionsContentView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
 
-            List {
-                ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) {key in
-                    
-                    Section(header: HStack {
-                        Image(systemName: "clock")
-                        Text(key).font(.headline).bold()
-                    }) {
-                                                    
-                        let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
-                        ForEach(sessions, id: \.self) { session in
-                            SessionView(session: session)
-                                .onTapGesture { component.onSessionClicked(id: session.id) }
+            Picker(
+                "Catalog",
+                selection: Binding(
+                    get: { livery.series },
+                    set: { livery.selectSeries($0) }
+                )
+            ) {
+                Text("Confetti").tag("confetti")
+                Text("KotlinConf").tag("kotlinconf")
+                Text("Droidcon").tag("droidcon")
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) { key in
+                        VStack(alignment: .leading, spacing: 8) {
+                            LiverySectionHeaderView(livery: livery, title: key) {
+                                HStack {
+                                    Image(systemName: "clock")
+                                    Text(key).font(.headline).bold()
+                                }
+                            }
+
+                            let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
+                            ForEach(sessions, id: \.self) { session in
+                                LiverySessionCardView(
+                                    livery: livery,
+                                    session: session,
+                                    startTimeLabel: key,
+                                    onOpen: { component.onSessionClicked(id: session.id) }
+                                ) {
+                                    SessionView(session: session)
+                                        .onTapGesture { component.onSessionClicked(id: session.id) }
+                                }
+                            }
                         }
                     }
-                    
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
             }
+        }
+        .task {
+            await livery.refresh()
         }
     }
 }
