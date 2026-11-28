@@ -5,28 +5,29 @@ import LiveryUI
 import SwiftUI
 
 /// Reuses the existing Confetti Livery catalogs published from `joreilly/Confetti`'s
-/// `livery-templates` branch (`confetti/session@1`, `confetti/section@1`, etc.) and renders them
-/// through `LiveryRcNativePlayer`, falling back cleanly to the native SwiftUI views while offline
-/// or before the first refresh finishes.
+/// `livery-templates` branch (`confetti`, `kotlinconf`, `droidcon`) and renders them through
+/// `LiveryRcNativePlayer`, using the bundled offline copy immediately and refreshing in the background.
 @MainActor
 final class ConfettiLiveryController: ObservableObject {
     static let templatesBaseURL = "https://raw.githubusercontent.com/joreilly/Confetti/livery-templates/catalogs"
+    static let availableSeries = ["confetti", "kotlinconf", "droidcon"]
 
-    let host: LiveryHost
+    @Published private(set) var series: String
+    @Published private(set) var host: LiveryHost
     @Published private(set) var catalogRevision: Int = 0
 
-    init(series: String = "confetti") {
-        let baseURL = "\(Self.templatesBaseURL)/\(series)/"
-        // Matches joreilly/Confetti's debug configuration (unsigned catalog over HTTPS from one
-        // repo). Release builds should switch to `.signed([TrustedKey(...)])`.
-        self.host = LiveryHost(
-            source: StaticSource(baseURL, id: "confetti-\(series)"),
-            trust: .allowUnsigned,
-            bundled: TemplateRepository.Bundled.fromBundle(.main, subdirectory: "livery/\(series)"),
-            targets: [.inAppNativeSwift],
-            directImageHosts: ["sessionize.com", "storage.googleapis.com", "githubusercontent.com"],
-            storageName: "confetti-livery-\(series)"
-        )
+    init(series: String? = nil) {
+        let initial = Self.resolveInitialSeries(series)
+        self.series = initial
+        self.host = Self.makeHost(series: initial)
+    }
+
+    func selectSeries(_ next: String) {
+        guard next != series, Self.availableSeries.contains(next) else { return }
+        series = next
+        host = Self.makeHost(series: next)
+        catalogRevision += 1
+        Task { await refresh() }
     }
 
     func refresh() async {
@@ -34,6 +35,28 @@ final class ConfettiLiveryController: ObservableObject {
         if case .updated = result {
             catalogRevision += 1
         }
+    }
+
+    private static func resolveInitialSeries(_ explicit: String?) -> String {
+        if let explicit, availableSeries.contains(explicit) { return explicit }
+        if let arg = UserDefaults.standard.string(forKey: "liverySeries"), availableSeries.contains(arg) {
+            return arg
+        }
+        return "confetti"
+    }
+
+    private static func makeHost(series: String) -> LiveryHost {
+        let baseURL = "\(Self.templatesBaseURL)/\(series)/"
+        // Matches joreilly/Confetti's debug configuration (unsigned catalog over HTTPS from one
+        // repo). Release builds should switch to `.signed([TrustedKey(...)])`.
+        return LiveryHost(
+            source: StaticSource(baseURL, id: "confetti-\(series)"),
+            trust: .allowUnsigned,
+            bundled: TemplateRepository.Bundled.fromBundle(.main, subdirectory: "livery/\(series)"),
+            targets: [.inAppNativeSwift],
+            directImageHosts: ["sessionize.com", "storage.googleapis.com", "githubusercontent.com"],
+            storageName: "confetti-livery-\(series)"
+        )
     }
 }
 
@@ -91,7 +114,7 @@ struct LiverySessionCardView<Fallback: View>: View {
 
     var body: some View {
         LiverySlotView(
-            key: "\(session.id)-\(livery.catalogRevision)-\(themeMode)",
+            key: "\(livery.series)-\(session.id)-\(livery.catalogRevision)-\(themeMode)",
             actions: router,
             events: { _ in },
             plan: {
@@ -123,7 +146,7 @@ struct LiverySectionHeaderView<Fallback: View>: View {
 
     var body: some View {
         LiverySlotView(
-            key: "section-\(title)-\(livery.catalogRevision)-\(themeMode)",
+            key: "\(livery.series)-section-\(title)-\(livery.catalogRevision)-\(themeMode)",
             actions: ActionRouter(handlers: [:], urlAllowed: { _ in false }),
             events: { _ in },
             plan: {

@@ -20,21 +20,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Fetch latest Confetti Livery catalog
-        run: scripts/fetch-livery-catalog.sh confetti
+      - name: Fetch latest Confetti Livery catalogs
+        run: |
+          for series in confetti kotlinconf droidcon; do
+            scripts/fetch-livery-catalog.sh "$series"
+          done
       - name: Open or update PR if catalog changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if git status --porcelain -- ConfettiSwiftUI/livery/confetti | grep -q .; then
+          if git status --porcelain -- ConfettiSwiftUI/livery | grep -q .; then
             branch="chore/update-livery-catalog"
             serial="$(python3 -c 'import json; print(json.load(open("ConfettiSwiftUI/livery/confetti/manifest.json"))["serial"])')"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git checkout -B "$branch"
-            git add ConfettiSwiftUI/livery/confetti
-            git commit -m "chore(livery): update bundled Confetti catalog (serial ${serial})"
+            git add ConfettiSwiftUI/livery
+            git commit -m "chore(livery): update bundled Confetti catalogs (serial ${serial})"
             git push --force-with-lease origin "HEAD:refs/heads/${branch}"
             existing="$(gh pr list --base main --head "$branch" --state open --json number --jq '.[0].number // empty')"
             if [ -z "$existing" ]; then

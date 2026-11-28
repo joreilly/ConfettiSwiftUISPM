@@ -64,11 +64,12 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
           app="build/Build/Products/Debug-iphonesimulator/ConfettiSwiftUI.app"
           xcrun simctl install "$udid" "$app"
-          xcrun simctl launch "$udid" dev.johnoreilly.confettiswiftui.ConfettiSwiftUI
-          sleep 6
-          xcrun simctl io "$udid" screenshot screenshots/confetti-6s.png
-          sleep 10
-          xcrun simctl io "$udid" screenshot screenshots/confetti-16s.png
+          for series in confetti kotlinconf droidcon; do
+            xcrun simctl terminate "$udid" dev.johnoreilly.confettiswiftui.ConfettiSwiftUI || true
+            xcrun simctl launch "$udid" dev.johnoreilly.confettiswiftui.ConfettiSwiftUI -liverySeries "$series"
+            sleep 14
+            xcrun simctl io "$udid" screenshot "screenshots/${series}.png"
+          done
           xcrun simctl shutdown "$udid" || true
       - name: Upload simulator screenshots
         if: always()
