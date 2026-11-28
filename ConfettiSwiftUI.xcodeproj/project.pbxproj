@@ -19,6 +19,7 @@
 		AA1000072B00000100000007 /* Livery in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000042B00000100000004 /* Livery */; };
 		AA1000082B00000100000008 /* LiveryUI in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000052B00000100000005 /* LiveryUI */; };
 		AA1000092B00000100000009 /* LiveryRcNativePlayer in Frameworks */ = {isa = PBXBuildFile; productRef = AA1000062B00000100000006 /* LiveryRcNativePlayer */; };
+		AA1000112B00000100000011 /* livery in Resources */ = {isa = PBXBuildFile; fileRef = AA1000102B00000100000010 /* livery */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		DB8141F32A3CBC510076B724 /* ConfettiSwiftUI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ConfettiSwiftUI.entitlements; sourceTree = "<group>"; };
 		DB8141F52A3CBC510076B724 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		AA1000012B00000100000001 /* ConfettiLivery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiLivery.swift; sourceTree = "<group>"; };
+		AA1000102B00000100000010 /* livery */ = {isa = PBXFileReference; lastKnownFileType = folder; path = livery; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +89,7 @@
 				DB1D794A2A3CBF2900B81CB6 /* DecomposeUtils.swift */,
 				DB1D794C2A3CBFAE00B81CB6 /* SessionsListView.swift */,
 				AA1000012B00000100000001 /* ConfettiLivery.swift */,
+				AA1000102B00000100000010 /* livery */,
 			);
 			path = ConfettiSwiftUI;
 			sourceTree = "<group>";
@@ -171,6 +174,7 @@
 			files = (
 				DB8141F62A3CBC510076B724 /* Preview Assets.xcassets in Resources */,
 				DB8141F22A3CBC510076B724 /* Assets.xcassets in Resources */,
+				AA1000112B00000100000011 /* livery in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
