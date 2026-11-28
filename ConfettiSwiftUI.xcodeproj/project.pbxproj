@@ -426,7 +426,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/yschimke/livery.git";
 			requirement = {
-				branch = "main";
+				branch = "agent/swift-player-values-and-layout";
 				kind = branch;
 			};
 		};

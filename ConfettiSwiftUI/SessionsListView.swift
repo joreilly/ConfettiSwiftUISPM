@@ -54,7 +54,9 @@ private struct SessionsContentView: View {
                             Image(systemName: "clock")
                             Text(key).font(.headline).bold()
                         }
-                    }) {
+                    }
+                    .textCase(nil)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 2, trailing: 16))) {
                                                     
                         let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
                         ForEach(sessions, id: \.self) { session in
@@ -67,11 +69,15 @@ private struct SessionsContentView: View {
                                 SessionView(session: session)
                                     .onTapGesture { component.onSessionClicked(id: session.id) }
                             }
+                            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
                         }
                     }
                     
                 }
             }
+            .listStyle(.plain)
         }
         .task {
             await livery.refresh()

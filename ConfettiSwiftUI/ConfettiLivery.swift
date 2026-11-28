@@ -38,11 +38,14 @@ final class ConfettiLiveryController: ObservableObject {
 }
 
 struct LiverySessionCardView<Fallback: View>: View {
+    @Environment(\.colorScheme) private var colorScheme
     @ObservedObject var livery: ConfettiLiveryController
     let session: SessionDetails
     let startTimeLabel: String
     let onOpen: () -> Void
     @ViewBuilder let fallback: () -> Fallback
+
+    private var themeMode: String { colorScheme == .dark ? "dark" : "light" }
 
     private var data: [String: JSONValue] {
         var payload: [String: JSONValue] = [
@@ -53,6 +56,21 @@ struct LiverySessionCardView<Fallback: View>: View {
         ]
         if let speakers = session.sessionSpeakers(), !speakers.isEmpty {
             payload["speakers"] = .string(String(speakers.prefix(80)))
+            let items: [JSONValue] = speakers
+                .split(separator: ",")
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+                .prefix(4)
+                .enumerated()
+                .map { index, name in
+                    .object([
+                        "id": .string("speaker-\(index)"),
+                        "name": .string(String(name.prefix(40))),
+                    ])
+                }
+            if !items.isEmpty {
+                payload["speakerList"] = .array(items)
+            }
         }
         if let room = session.room?.name, !room.isEmpty {
             payload["room"] = .string(String(room.prefix(30)))
@@ -73,18 +91,20 @@ struct LiverySessionCardView<Fallback: View>: View {
 
     var body: some View {
         LiverySlotView(
-            key: "\(session.id)-\(livery.catalogRevision)",
+            key: "\(session.id)-\(livery.catalogRevision)-\(themeMode)",
             actions: router,
             events: { _ in },
             plan: {
-                await livery.host.plan(
+                let theme = await livery.host.themeBindings(mode: themeMode)
+                return await livery.host.plan(
                     contract: "confetti/session@1",
-                    data: data
+                    data: data,
+                    extra: theme
                 )
             },
             player: { input in
                 LiveryRcNativePlayer(input: input, host: livery.host)
-                    .frame(minHeight: 72)
+                    .frame(maxWidth: .infinity)
             },
             fallback: { _ in
                 fallback()
@@ -94,24 +114,29 @@ struct LiverySessionCardView<Fallback: View>: View {
 }
 
 struct LiverySectionHeaderView<Fallback: View>: View {
+    @Environment(\.colorScheme) private var colorScheme
     @ObservedObject var livery: ConfettiLiveryController
     let title: String
     @ViewBuilder let fallback: () -> Fallback
 
+    private var themeMode: String { colorScheme == .dark ? "dark" : "light" }
+
     var body: some View {
         LiverySlotView(
-            key: "section-\(title)-\(livery.catalogRevision)",
+            key: "section-\(title)-\(livery.catalogRevision)-\(themeMode)",
             actions: ActionRouter(handlers: [:], urlAllowed: { _ in false }),
             events: { _ in },
             plan: {
-                await livery.host.plan(
+                let theme = await livery.host.themeBindings(mode: themeMode)
+                return await livery.host.plan(
                     contract: "confetti/section@1",
-                    data: ["title": .string(String(title.prefix(40)))]
+                    data: ["title": .string(String(title.prefix(40)))],
+                    extra: theme
                 )
             },
             player: { input in
                 LiveryRcNativePlayer(input: input, host: livery.host)
-                    .frame(minHeight: 28)
+                    .frame(maxWidth: .infinity)
             },
             fallback: { _ in
                 fallback()
