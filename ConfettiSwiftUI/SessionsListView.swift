@@ -33,6 +33,7 @@ struct SessionsListView: View {
 private struct SessionsContentView: View {
     let component: SessionsComponent
     let sessionUiState: SessionsUiStateSuccess
+    @StateObject private var livery = ConfettiLiveryController(series: "confetti")
     @State private var selectedDateIndex: Int = 0
 
     var body: some View {
@@ -48,20 +49,32 @@ private struct SessionsContentView: View {
             List {
                 ForEach(sessionUiState.sessionsByStartTimeList[selectedDateIndex].keys.sorted(), id: \.self) {key in
                     
-                    Section(header: HStack {
-                        Image(systemName: "clock")
-                        Text(key).font(.headline).bold()
+                    Section(header: LiverySectionHeaderView(livery: livery, title: key) {
+                        HStack {
+                            Image(systemName: "clock")
+                            Text(key).font(.headline).bold()
+                        }
                     }) {
                                                     
                         let sessions = sessionUiState.sessionsByStartTimeList[selectedDateIndex][key] ?? []
                         ForEach(sessions, id: \.self) { session in
-                            SessionView(session: session)
-                                .onTapGesture { component.onSessionClicked(id: session.id) }
+                            LiverySessionCardView(
+                                livery: livery,
+                                session: session,
+                                startTimeLabel: key,
+                                onOpen: { component.onSessionClicked(id: session.id) }
+                            ) {
+                                SessionView(session: session)
+                                    .onTapGesture { component.onSessionClicked(id: session.id) }
+                            }
                         }
                     }
                     
                 }
             }
+        }
+        .task {
+            await livery.refresh()
         }
     }
 }
