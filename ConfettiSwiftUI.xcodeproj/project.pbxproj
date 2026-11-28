@@ -426,7 +426,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/yschimke/livery.git";
 			requirement = {
-				branch = "agent/swift-player-density-and-retry";
+				branch = "main";
 				kind = branch;
 			};
 		};
